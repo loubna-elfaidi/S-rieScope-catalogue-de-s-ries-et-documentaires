@@ -43,6 +43,9 @@
     flex-wrap: wrap;
     gap: 4px;
 }
+.card-description{
+      color:#BABABA;
+}
 
 .badge {
     font-size: 11px;

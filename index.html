@@ -7,10 +7,11 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios@<x.x.x>/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
     <link rel="stylesheet" href="style.css">
     <title>Document</title>
 </head>
+<script type="module" src="src/main.js"></script>
 
 <body class="bg-[black]">
     <header class="bg-black p-4 flex items-center gap-3">
@@ -22,12 +23,13 @@
     <section class="bg-neutral-800 border border-neutral-700 rounded-xl p-5 mt-6">
         <h2 class="text-xl font-bold text-white">Ajouter une série</h2>
         <p class="text-sm text-neutral-400">Les champs marqués d'un * sont obligatoires.</p>
-        <form class="mt-5 flex flex-col gap-4">
+        <form id="form-ajout" class="mt-5 flex flex-col gap-4">
             <div class="flex flex-col gap-4 md:flex-row">
                 <div class="flex-1">
                     <label for="nom" class="block text-sm font-semibold mb-1 text-white">Nom de la série *</label>
                     <input id="nom" type="text" placeholder="Ex. The Bear"
                         class="w-full bg-neutral-900 border border-neutral-700 rounded-lg p-3 text-sm placeholder:text-neutral-400" />
+                        <p id="erreur-nom" class="text-sm text-red-400"></p>
                 </div>
                 <div class="flex-1">
                     <label for="genres" class="block text-sm font-semibold mb-1 text-white">
@@ -44,6 +46,21 @@
                 <textarea id="description" rows="3" placeholder="Résume la série en quelques mots..."
                     class="w-full bg-neutral-900 border border-neutral-700 rounded-lg p-3 text-sm placeholder:text-neutral-400"></textarea>
             </div>
+            <div>
+                <label for="langue" class="block text-sm font-semibold mb-1 text-white">Langue *</label>
+                <select id="langue"
+                    class="w-full bg-neutral-900 border border-neutral-700 rounded-lg p-3 text-sm text-white">
+                    <option value="">Sélectionner une langue</option>
+                    <option value="English">Anglais</option>
+                    <option value="French">Français</option>
+                    <option value="Spanish">Espagnol</option>
+                    <option value="Japanese">Japonais</option>
+                    <option value="Korean">Coréen</option>
+                    <option value="German">Allemand</option>
+                    <option value="Arabic">Arabe</option>
+                    <option value="Italian">Italien</option>
+                </select>
+            </div>
             <button type="submit" class=" bg-white text-black font-semibold rounded-lg px-4 py-2 w-fit">
                 + Ajouter la série
             </button>
@@ -58,23 +75,29 @@
             <div class="filter flex flex-1 flex-col gap-1">
                 <label for="search" class="text-sm font-semibold text-white">Recherche</label>
                 <input type="search" id="search" placeholder="Ex. Breaking Bad"
-                    class=" bg-neutral-900 w-full rounded-lg border border-neutral-700  px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    class=" bg-neutral-900 w-full rounded-lg border border-neutral-700  px-3 py-2 text-sm text-slate-200 placeholder-slate-500 ">
             </div>
             <div class="filter flex flex-1 flex-col gap-2">
                 <label for="genre" class="text-sm font-semibold text-white">Genre</label>
                 <select id="genre"
-                    class="w-full rounded-lg border border-neutral-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    class="w-full rounded-lg border border-neutral-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 ">
                     <option value="" class="text-slate-200">Tous les genres</option>
                 </select>
             </div>
+            <div class="filter flex flex-1 flex-col gap-2">
+                <label for="language" class="text-sm font-semibold text-white">Langue</label>
+                <select id="language"
+                    class="w-full rounded-lg border border-neutral-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 ">
+                    <option value="">Toutes les langues</option>
+                </select>
+            </div>
             <button type="reset" id="reset-btn"
-                class="rounded-lg border border-neutral-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">Réinitialiser</button>
+                class="rounded-lg border border-neutral-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white">Réinitialiser</button>
         </form>
         <div class="catalogue">
 
         </div>
     </section>
 </body>
-<script src="script.js"></script>
 
 </html>

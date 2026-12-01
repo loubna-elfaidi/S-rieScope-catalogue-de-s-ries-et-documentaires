@@ -9,6 +9,8 @@ fetch("https://api.tvmaze.com/shows?page=0")
   .catch((error) => {
     console.log(error);
   });
+
+  
 let series = []
 
 const catalogue = document.querySelector(".catalogue");
